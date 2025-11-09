@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJBIT - Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🎓 SJBIT Student</div>
+        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+    </nav>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <button class="menu-item active" onclick="showSection('profile')">My Profile</button>
+            <button class="menu-item" onclick="showSection('timetable')">My Timetable</button>
+        </div>
+
+        <div class="content">
+            <div id="profileSection" class="section active">
+                <h2>My Profile</h2>
+                <div id="profileInfo" class="form-card"></div>
+            </div>
+
+            <div id="timetableSection" class="section">
+                <h2>My Timetable</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label>Select Semester</label>
+                        <input type="text" id="timetableSemester" placeholder="e.g., 3rd Sem">
+                    </div>
+                    <button onclick="loadTimetable()" class="btn btn-primary">Load Timetable</button>
+                </div>
+                <div id="timetableDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="student.js"></script>
+</body>
+</html>

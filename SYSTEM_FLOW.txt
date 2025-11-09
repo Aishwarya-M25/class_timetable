@@ -1,0 +1,408 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              SJBIT TIMETABLE AUTOMATION SYSTEM - FLOW DIAGRAM               ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+1. AUTHENTICATION FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌─────────────────┐
+    │  User Opens     │
+    │  Application    │
+    └────────┬────────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │  System Login   │
+    │  (sjbit/        │
+    │   sjbit@123)    │
+    └────────┬────────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │ Portal Selection│
+    │  ┌───────────┐  │
+    │  │   Admin   │  │
+    │  │  Faculty  │  │
+    │  │  Student  │  │
+    │  └───────────┘  │
+    └────────┬────────┘
+             │
+        ┌────┴────┬────────────┐
+        │         │            │
+        ▼         ▼            ▼
+    ┌──────┐  ┌──────┐    ┌──────┐
+    │Admin │  │Faculty│    │Student│
+    │Login │  │Login  │    │Login  │
+    └──┬───┘  └───┬──┘    └───┬──┘
+       │          │            │
+       ▼          ▼            ▼
+    Dashboard  Dashboard   Dashboard
+
+
+2. ADMIN WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │                     ADMIN DASHBOARD                          │
+    └──────────────────────────────────────────────────────────────┘
+                                │
+                ┌───────────────┼───────────────┐
+                │               │               │
+                ▼               ▼               ▼
+    ┌─────────────────┐ ┌─────────────┐ ┌─────────────┐
+    │   CONFIGURE     │ │   MANAGE    │ │  GENERATE   │
+    │   SEMESTER      │ │  RESOURCES  │ │  TIMETABLE  │
+    └────────┬────────┘ └──────┬──────┘ └──────┬──────┘
+             │                 │                │
+             ▼                 ▼                ▼
+    ┌─────────────────┐ ┌─────────────┐ ┌─────────────┐
+    │ • Semester Name │ │ • Courses   │ │ • Generate  │
+    │ • Total Students│ │ • Labs      │ │ • Preview   │
+    │ • Start Time    │ │ • Faculty   │ │ • Edit      │
+    │ • End Time      │ │ • Rooms     │ │ • Publish   │
+    └─────────────────┘ └─────────────┘ └─────────────┘
+
+
+3. SEMESTER CONFIGURATION FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    Step 1: Semester Config
+    ┌─────────────────────────────┐
+    │ Semester: "3rd Sem"         │
+    │ Total Students: 60          │
+    │ Sections: 1                 │
+    │ Start Time: 09:00           │
+    │ End Time: 17:00             │
+    └──────────────┬──────────────┘
+                   │
+                   ▼
+    Step 2: Add Theory Courses
+    ┌─────────────────────────────┐
+    │ Course Code: CS301          │
+    │ Course Name: Data Structures│
+    │ Hours/Week: 4               │
+    │ Faculty: [Select]           │
+    └──────────────┬──────────────┘
+                   │
+                   ▼
+    Step 3: Add Lab Courses
+    ┌─────────────────────────────┐
+    │ Lab Code: CS301L            │
+    │ Lab Name: DS Lab            │
+    │ Hours/Session: 2            │
+    │ Hours/Week: 2               │
+    │ Faculty: [Select]           │
+    └──────────────┬──────────────┘
+                   │
+                   ▼
+    Step 4: Add Rooms
+    ┌─────────────────────────────┐
+    │ Room Number: LAB-1          │
+    │ Type: Laboratory            │
+    │ Capacity: 20                │
+    └──────────────┬──────────────┘
+                   │
+                   ▼
+    Step 5: Assign Faculty
+    ┌─────────────────────────────┐
+    │ View Registered Faculty     │
+    │ Assign Courses to Faculty   │
+    │ Assign Labs to Faculty      │
+    └──────────────┬──────────────┘
+                   │
+                   ▼
+    Step 6: Generate Timetable
+    ┌─────────────────────────────┐
+    │ Click "Generate Timetable"  │
+    │ System creates schedule     │
+    │ Preview generated timetable │
+    │ Publish or Regenerate       │
+    └─────────────────────────────┘
+
+
+4. TIMETABLE GENERATION ALGORITHM
+═══════════════════════════════════════════════════════════════════════════════
+
+    INPUT
+    ┌─────────────────────────────────────────────────────────┐
+    │ • Semester Config (students, timings)                   │
+    │ • Courses (with hours/week)                             │
+    │ • Labs (with hours/session, hours/week)                 │
+    │ • Rooms (lecture halls, labs with capacity)             │
+    │ • Faculty assignments                                   │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    STEP 1: Calculate Batches
+    ┌─────────────────────────────────────────────────────────┐
+    │ Formula: Total Students ÷ Lab Capacity                  │
+    │ Example: 60 ÷ 20 = 3 batches (A, B, C)                  │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    STEP 2: Create Time Slots
+    ┌─────────────────────────────────────────────────────────┐
+    │ Monday to Friday                                         │
+    │ Start Time to End Time                                   │
+    │ 1-hour slots                                             │
+    │ Insert breaks (15 min after 2 hours)                     │
+    │ Insert lunch (45 min)                                    │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    STEP 3: Schedule Labs First
+    ┌─────────────────────────────────────────────────────────┐
+    │ For each lab course:                                     │
+    │   For each batch:                                        │
+    │     Assign different lab to each batch simultaneously    │
+    │     Rotate timings (morning/afternoon)                   │
+    │     Ensure no repetition in week                         │
+    │     Track: All batches get all labs                      │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    STEP 4: Schedule Theory Classes
+    ┌─────────────────────────────────────────────────────────┐
+    │ Fill remaining slots with theory courses                 │
+    │ Distribute based on hours/week                           │
+    │ Ensure no subject repetition on same day                 │
+    │ Assign lecture halls                                     │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    STEP 5: Conflict Check
+    ┌─────────────────────────────────────────────────────────┐
+    │ ✓ No faculty in multiple places                         │
+    │ ✓ No room double-booking                                │
+    │ ✓ No student batch conflicts                            │
+    │ ✓ All constraints satisfied                             │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+    OUTPUT
+    ┌─────────────────────────────────────────────────────────┐
+    │ Complete Weekly Timetable                                │
+    │ • Monday to Friday schedule                              │
+    │ • All periods filled                                     │
+    │ • Breaks included                                        │
+    │ • Batch assignments                                      │
+    │ • Faculty assignments                                    │
+    │ • Room assignments                                       │
+    └─────────────────────────────────────────────────────────┘
+
+
+5. LAB SCHEDULING EXAMPLE
+═══════════════════════════════════════════════════════════════════════════════
+
+    Given:
+    • 60 Students
+    • 3 Labs (DS Lab, DBMS Lab, OS Lab)
+    • Lab Capacity: 20
+    • Batches Created: A, B, C
+
+    Monday 9:00-11:00 (Morning)
+    ┌──────────┬─────────────┬──────────┬──────────┐
+    │ Batch A  │  DS Lab     │  LAB-1   │ Faculty1 │
+    │ Batch B  │  DBMS Lab   │  LAB-2   │ Faculty2 │
+    │ Batch C  │  OS Lab     │  LAB-3   │ Faculty3 │
+    └──────────┴─────────────┴──────────┴──────────┘
+
+    Tuesday 14:00-16:00 (Afternoon)
+    ┌──────────┬─────────────┬──────────┬──────────┐
+    │ Batch A  │  DBMS Lab   │  LAB-2   │ Faculty2 │
+    │ Batch B  │  OS Lab     │  LAB-3   │ Faculty3 │
+    │ Batch C  │  DS Lab     │  LAB-1   │ Faculty1 │
+    └──────────┴─────────────┴──────────┴──────────┘
+
+    Wednesday 9:00-11:00 (Morning)
+    ┌──────────┬─────────────┬──────────┬──────────┐
+    │ Batch A  │  OS Lab     │  LAB-3   │ Faculty3 │
+    │ Batch B  │  DS Lab     │  LAB-1   │ Faculty1 │
+    │ Batch C  │  DBMS Lab   │  LAB-2   │ Faculty2 │
+    └──────────┴─────────────┴──────────┴──────────┘
+
+    Result: All batches complete all labs in one week ✓
+
+
+6. FACULTY WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌──────────────────┐
+    │ Faculty Register │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Appears in Admin │
+    │  Faculty List    │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Admin Assigns    │
+    │ Courses & Labs   │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Faculty Login    │
+    └────────┬─────────┘
+             │
+        ┌────┴────┬────────────┐
+        │         │            │
+        ▼         ▼            ▼
+    ┌──────┐  ┌──────┐    ┌──────┐
+    │View  │  │View  │    │Submit│
+    │Profile│ │Time- │    │Leave │
+    │      │  │table │    │Request│
+    └──────┘  └──────┘    └──────┘
+
+
+7. STUDENT WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌──────────────────┐
+    │ Student Register │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Student Login    │
+    └────────┬─────────┘
+             │
+        ┌────┴────┐
+        │         │
+        ▼         ▼
+    ┌──────┐  ┌──────┐
+    │View  │  │View  │
+    │Profile│ │Time- │
+    │      │  │table │
+    │Batch │  │with  │
+    │Info  │  │Batch │
+    └──────┘  └──────┘
+
+
+8. LEAVE REQUEST FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌─────────────────┐
+    │ Faculty Submits │
+    │  Leave Request  │
+    └────────┬────────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │ Status: Pending │
+    └────────┬────────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │ Admin Views     │
+    │ Leave Requests  │
+    └────────┬────────┘
+             │
+        ┌────┴────┐
+        │         │
+        ▼         ▼
+    ┌──────┐  ┌──────┐
+    │Approve│ │Reject│
+    └───┬──┘  └───┬──┘
+        │         │
+        └────┬────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │ Faculty Notified│
+    │ Status Updated  │
+    └─────────────────┘
+
+
+9. DATA FLOW ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌──────────────┐
+    │   BROWSER    │
+    │  (Frontend)  │
+    └──────┬───────┘
+           │ HTTP Request (JSON)
+           │ + JWT Token
+           ▼
+    ┌──────────────┐
+    │   EXPRESS    │
+    │   (Routes)   │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │ MIDDLEWARE   │
+    │ (Auth Check) │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │  CONTROLLER  │
+    │  (Business   │
+    │   Logic)     │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │   MONGOOSE   │
+    │   (Models)   │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │   MONGODB    │
+    │  (Database)  │
+    └──────────────┘
+
+
+10. COMPLETE SYSTEM OVERVIEW
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                      SJBIT SYSTEM                           │
+    │                                                             │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+    │  │    ADMIN     │  │   FACULTY    │  │   STUDENT    │    │
+    │  │              │  │              │  │              │    │
+    │  │ • Configure  │  │ • View       │  │ • View       │    │
+    │  │ • Manage     │  │   Timetable  │  │   Timetable  │    │
+    │  │ • Generate   │  │ • Submit     │  │ • View Batch │    │
+    │  │ • Publish    │  │   Leave      │  │   Info       │    │
+    │  │ • Approve    │  │              │  │              │    │
+    │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘    │
+    │         │                 │                 │             │
+    │         └─────────────────┼─────────────────┘             │
+    │                           │                               │
+    │                           ▼                               │
+    │              ┌────────────────────────┐                   │
+    │              │   TIMETABLE ENGINE     │                   │
+    │              │                        │                   │
+    │              │ • Batch Creation       │                   │
+    │              │ • Conflict Resolution  │                   │
+    │              │ • Lab Rotation         │                   │
+    │              │ • Break Management     │                   │
+    │              └────────────┬───────────┘                   │
+    │                           │                               │
+    │                           ▼                               │
+    │              ┌────────────────────────┐                   │
+    │              │      DATABASE          │                   │
+    │              │                        │                   │
+    │              │ • Users                │                   │
+    │              │ • Courses              │                   │
+    │              │ • Labs                 │                   │
+    │              │ • Rooms                │                   │
+    │              │ • Timetables           │                   │
+    │              │ • Leave Requests       │                   │
+    │              └────────────────────────┘                   │
+    └─────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            END OF SYSTEM FLOW
+═══════════════════════════════════════════════════════════════════════════════
